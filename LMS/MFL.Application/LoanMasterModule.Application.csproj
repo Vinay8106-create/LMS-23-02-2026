@@ -1,0 +1,26 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Galaxy.Application" Version="1.0.2-rc11" />
+    <PackageReference Include="Galaxy.Dto" Version="1.0.2-rc11" />
+    <PackageReference Include="Galaxy.Workflow.Runtime.Application" Version="1.0.2-rc10" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\LMS.Constants\LMS.Constants.csproj" />
+    <ProjectReference Include="..\LMS.Dto\LMS.Dto.csproj" />
+    <ProjectReference Include="..\LMS.S2SLogic\LMS.S2SLogic.csproj" />
+    <ProjectReference Include="..\LMS.Utility\LMS.Utility.csproj" />
+    <ProjectReference Include="..\LoanMatser.Domain\LoanMasterModule.Domain.csproj" />
+    <ProjectReference Include="..\Master.Application\Master.Application.csproj" />
+    <ProjectReference Include="..\Master.Domain\Master.Domain.csproj" />
+
+  </ItemGroup>
+
+</Project>

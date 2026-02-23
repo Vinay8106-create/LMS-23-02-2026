@@ -1,0 +1,22 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+ 
+  <PropertyGroup>
+<TargetFramework>net8.0</TargetFramework>
+<ImplicitUsings>enable</ImplicitUsings>
+<Nullable>enable</Nullable>
+</PropertyGroup>
+ 
+  <ItemGroup>
+<PackageReference Include="AutoMapper" Version="14.0.0" />
+<PackageReference Include="Galaxy.Application" Version="1.0.2-rc11" />
+<PackageReference Include="Galaxy.Infra" Version="1.0.2-rc11" />
+<PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="8.0.11" />
+</ItemGroup>
+ 
+  <ItemGroup>
+<ProjectReference Include="..\LMS.Dto\LMS.Dto.csproj" />
+<ProjectReference Include="..\LMS.S2SLogic\LMS.S2SLogic.csproj" />
+<ProjectReference Include="..\Master.Domain\Master.Domain.csproj" />
+</ItemGroup>
+ 
+</Project>

@@ -1,0 +1,32 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Galaxy.ApiUtility" Version="1.0.2-rc11" />
+    <PackageReference Include="Galaxy.Application" Version="1.0.2-rc11" />
+    <PackageReference Include="Galaxy.Infra" Version="1.0.2-rc11" />
+    <PackageReference Include="Galaxy.Workflow.Runtime.Application" Version="1.0.2-rc10" />
+    <PackageReference Include="Galaxy.Workflow.Template.Application" Version="1.0.2-rc10" />
+    <PackageReference Include="ITGAcc.Integration.Application" Version="1.0.3" />
+    <PackageReference Include="ITGAdmin.Constant" Version="1.0.2-rc10" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Finance.Domain\Finance.Domain.csproj" />
+    <ProjectReference Include="..\Finance.Interfaces\Finance.Interfaces.csproj" />
+    <ProjectReference Include="..\LMS.Constants\LMS.Constants.csproj" />
+    <ProjectReference Include="..\Master.Application\Master.Application.csproj" />
+    <ProjectReference Include="..\Master.infra\Master.infra.csproj" />
+    <ProjectReference Include="..\MFL.Application\LoanMasterModule.Application.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Service\RefundRequest\" />
+  </ItemGroup>
+
+</Project>

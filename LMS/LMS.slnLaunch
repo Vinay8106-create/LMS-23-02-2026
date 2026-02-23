@@ -1,0 +1,15 @@
+[
+  {
+    "Name": "New Profile",
+    "Projects": [
+      {
+        "Path": "Auth.WebAPI\\Auth.WebAPI.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "LoanMaster.WebAPI\\LoanMaster.WebAPI.csproj",
+        "Action": "Start"
+      }
+    ]
+  }
+]

@@ -1,0 +1,27 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Galaxy.Infra" Version="1.0.2-rc11" />
+    <PackageReference Include="Galaxy.Workflow.Runtime.Infra" Version="1.0.2-rc10" />
+    <PackageReference Include="Galaxy.Workflow.Template.Infra" Version="1.0.2-rc10" />
+    <PackageReference Include="ITGAcc.Integration.Application" Version="1.0.3" />
+    <PackageReference Include="ITGAcc.Integration.Infra" Version="1.0.3" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Finance.Application\Finance.Application.csproj" />
+    <ProjectReference Include="..\Finance.Domain\Finance.Domain.csproj" />
+    <ProjectReference Include="..\Finance.Interfaces\Finance.Interfaces.csproj" />
+    <ProjectReference Include="..\LMS.S2SLogic\LMS.S2SLogic.csproj" />
+    <ProjectReference Include="..\Lms.WorkFlow\Lms.WorkFlow.csproj" />
+    <ProjectReference Include="..\LoanMaster.Infra\LoanMasterModule.Infra.csproj" />
+    <ProjectReference Include="..\Master.infra\Master.infra.csproj" />
+  </ItemGroup>
+
+</Project>

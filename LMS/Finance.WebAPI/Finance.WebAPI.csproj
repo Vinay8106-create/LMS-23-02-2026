@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Galaxy.ApiUtility" Version="1.0.2-rc11" />
+    <PackageReference Include="Galaxy.Infra" Version="1.0.2-rc11" />
+    <PackageReference Include="Galaxy.MultiTenant.DbPlugin" Version="1.0.2-rc11" />
+    <PackageReference Include="ITGAcc.Integration.Application" Version="1.0.3" />
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="6.6.2" />
+    <PackageReference Include="Swashbuckle.AspNetCore.Annotations" Version="7.2.0" />
+
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Finance.Application\Finance.Application.csproj" />
+    <ProjectReference Include="..\Finance.Infra\Finance.Infra.csproj" />
+  </ItemGroup>
+
+</Project>

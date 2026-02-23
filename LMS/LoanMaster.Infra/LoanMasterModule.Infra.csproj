@@ -1,0 +1,26 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Galaxy.Infra" Version="1.0.2-rc11" />
+    <PackageReference Include="Galaxy.Workflow.Runtime.Infra" Version="1.0.2-rc10" />
+    <PackageReference Include="Galaxy.Workflow.Template.Infra" Version="1.0.2-rc10" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="8.0.11" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Relational" Version="8.0.11" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="8.0.11" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\LMS.Dto\LMS.Dto.csproj" />
+    <ProjectReference Include="..\LoanMatser.Domain\LoanMasterModule.Domain.csproj" />
+    <ProjectReference Include="..\Master.infra\Master.infra.csproj" />
+    <ProjectReference Include="..\MFL.Application\LoanMasterModule.Application.csproj" />
+   
+  </ItemGroup>
+
+</Project>

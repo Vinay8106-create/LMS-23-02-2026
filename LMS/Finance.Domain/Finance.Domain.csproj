@@ -1,0 +1,19 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Galaxy.Domain" Version="1.0.2-rc11" />
+    <PackageReference Include="Galaxy.Workflow.Runtime.Domain" Version="1.0.2-rc10" />
+    <PackageReference Include="ITGAdmin.Constant" Version="1.0.2-rc10" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\LMS.Constants\LMS.Constants.csproj" />
+  </ItemGroup>
+
+</Project>
