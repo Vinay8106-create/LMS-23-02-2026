@@ -195,7 +195,8 @@ namespace LoanMasterModule.Infra
                 new {
                     ConfigId = LoanApplicationConstants.ReferenceNumberConstants.Id,
                     ConfigConstant = LoanApplicationConstants.ReferenceNumberConstants.Constant,
-                    RefMetaDataName = LoanApplicationConstants.ReferenceNumberConstants.MetadataName
+                    RefMetaDataName = LoanApplicationConstants.ReferenceNumberConstants.MetadataName,
+                    PrefixAliceName = LoanApplicationConstants.ReferenceNumberConstants.Prefix
                 });
 
                 var result = await reader.ReadAsync();

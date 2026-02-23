@@ -103,6 +103,8 @@
             public const string Constant = "LAPRN";
             public const string MetadataName = "ReferenceNumber";
             public const string GenerateApplicationRefNo = "GenerateApplicationRefNo";
+            public const string Prefix = "PrefixAliceName";
+
         }
 
         public static class AttachmentPath
