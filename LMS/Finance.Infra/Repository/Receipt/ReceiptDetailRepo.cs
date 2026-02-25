@@ -21,6 +21,7 @@ namespace Finance.Infra
         private readonly LmsDbContext _context;
         private readonly IMapper _mapper;
         private readonly IServiceProvider _serviceProvider;
+
         public ReceiptDetailRepo(LmsDbContext dbContext, IMapper mapper, IServiceProvider serviceProvider) : base(dbContext)
         {
             _context = dbContext;
@@ -28,7 +29,9 @@ namespace Finance.Infra
             _serviceProvider = serviceProvider;
         }
         private IS2SLogic GetServiceProvider() => _serviceProvider.GetRequiredService<IS2SLogic>();
-        protected ICreditMemoService creditMemoService => _serviceProvider.GetRequiredService<ICreditMemoService>();
+        //protected ICreditMemoService creditMemoService => _serviceProvider.GetRequiredService<ICreditMemoService>();
+        protected ICreditMemoCommandService creditMemoCommandService => _serviceProvider.GetRequiredService<ICreditMemoCommandService>();
+        protected ICreditMemoQueryService creditMemoQueryService => _serviceProvider.GetRequiredService<ICreditMemoQueryService>();
 
         public async Task<ReceiptDetails> GetReceiptDetailsByReceiptIdAsync(long Id)
         {
@@ -73,10 +76,10 @@ namespace Finance.Infra
                     {
                         var creditMemo = await _context.CreditMemos.Where(x => x.CreditMemoRefNo == receiptDetail.TransactionNumber).FirstOrDefaultAsync();
 
-                        dto.CreditMemoAvailableAmount = await creditMemoService.CalculateCustomerAvailableAmount(creditMemo);
+                        dto.CreditMemoAvailableAmount = await creditMemoCommandService.CalculateCustomerAvailableAmount(creditMemo);
 
                         dto.CreditMemosDDL ??= new DDL();
-                        dto.CreditMemosDDL = await creditMemoService.GetCreditMemosByCustomerId(receiptDetail.CustomerId ?? 0);
+                        dto.CreditMemosDDL = await creditMemoQueryService.GetCreditMemosByCustomerId(receiptDetail.CustomerId ?? 0);
 
                         if (!dto.CreditMemosDDL.Value.Any(x => x.Description == dto.TransactionNumber))
                         {

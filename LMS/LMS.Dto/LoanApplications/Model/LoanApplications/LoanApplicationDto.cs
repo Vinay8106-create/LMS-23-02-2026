@@ -26,7 +26,7 @@ namespace LMS.Dto
         public decimal RequestedAmount { get; set; }
         public decimal RecommendedAmount { get; set; }
         public decimal ApprovedAmount { get; set; }
-        public decimal? DisbursedAmount { get; set; }
+        public decimal DisbursedAmount { get; set; }
         public decimal? PreferredMonthlyPremiumAmount { get; set; }
         public decimal? AmountInHand { get; set; }
         public decimal? AmountInBank { get; set; }
@@ -71,12 +71,12 @@ namespace LMS.Dto
         public string? PrimaryApplicantName { get; set; }
         public string? ReviewedOfficerId { get; set; }
         public string? LoanTypeValue { get; set; }
-        public decimal? MinInterest { get; set; }
-        public decimal? MaxInterest { get; set; }
-        public decimal? FixedInterest { get; set; }
-        public decimal? MinAmount { get; set; }
-        public decimal? MaxAmount { get; set; }
-        public decimal? FixedAmount { get; set; }
+        //public decimal? MinInterest { get; set; }
+        //public decimal? MaxInterest { get; set; }
+        //public decimal? FixedInterest { get; set; }
+        //public decimal? MinAmount { get; set; }
+        //public decimal? MaxAmount { get; set; }
+        //public decimal? FixedAmount { get; set; }
         public int Version { get; set; }
 
         public AppMessage? Message { get; set; } = new AppMessage();

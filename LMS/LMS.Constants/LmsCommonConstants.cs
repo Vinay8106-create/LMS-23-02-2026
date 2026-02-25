@@ -5,7 +5,7 @@
         public static class Currency
         {
             public const int Id = 502;
-            public const string Currency_Value = "VUV";
+            public const string CurrencyValue = "VUV";
             public const string InterimInterestRate = "Interim Interest";
         }
         public static class ApplicationRefNo

@@ -11,6 +11,7 @@ namespace LMS.S2SLogic
             services.AddScoped<IS2SLogic, S2SLogic>();
             services.AddScoped<AdminS2SLogic>();
             services.AddScoped<CustomerS2SLogic>();
+            services.AddScoped<OrganizationS2SLogic>();
         }
     }
 }

@@ -13,13 +13,20 @@ namespace Finance.Application
             services.AddScoped<IAssignedCashierService, AssignedCashierService>();
             services.AddScoped<IReceiptHelper, ReceiptHelper>();
             services.AddScoped<IReceiptService, ReceiptService>();
-            services.AddScoped<ICreditMemoService, CreditMemoService>();
+            //services.AddScoped<ICreditMemoService, CreditMemoService>();
             services.AddScoped<IAddressService, AddressService>();
             services.AddScoped<FinanceTemplateService>();
             services.AddScoped<IAllocationService, AllocationService>();
+            services.AddScoped<IRefundRequestSearchService, RefundRequestSearchService>();
 
-            //services.AddScoped<IWorkFlowWrapper, WorkflowWrapper>();
-            //services.RegisterBaseAccountsServices();
+            // CreditMemo 
+            services.AddScoped<ICreditMemoAllocationService, CreditMemoAllocationService>();
+            services.AddScoped<ICreditMemoCommandService, CreditMemoCommandService>();
+            services.AddScoped<ICreditMemoLedgerService, CreditMemoLedgerService>();
+            services.AddScoped<ICreditMemoQueryService, CreditMemoQueryService>();
+            services.AddScoped<ICreditMemoReportingService, CreditMemoReportingService>();
+            services.AddScoped<ICreditMemoValidatorService, CreditMemoValidatorService>();
+            services.AddScoped<ICreditMemoWorkFlowService, CreditMemoWorkFlowService>();
         }
     }
 }

@@ -93,7 +93,6 @@
             public class DepositBookSummary
             {
                 public const int ReceiptModeId = 514;
-                //public const int CurrencyId = 502;
                 public static class Denomination
                 {
                     public const int DenominationId = 515;
@@ -112,12 +111,12 @@
         #region Refund Request
         public static class RefundRequest
         {
-            /* public class ConverionRate
+            public class ConverionRate
             {
-                public const int Id = 3011;
+                public const int Id = 535;
                 public const string Conver_Rate_value = "CONRA";
                 public const string Conver_Rate_Meta_data = "Conversion Rate";
-            } */
+            }
             /* public class Ledger
             {
                 public const string Payment = "PYMNT";
@@ -128,7 +127,7 @@
 
             public class RefundRequestStatus
             {
-                public const int Refund_Request_Status_Id = 3007;
+                public const int Refund_Request_Status_Id = 517;
                 public const string Pending_Submission = "PNDSB";
                 public const string Pending_Verification = "PNDVC";
                 public const string Pending_Approval = "PNDAP";
@@ -140,7 +139,7 @@
             }
             public class RefundRequestType
             {
-                public const int Id = 3014;
+                public const int Id = 536;
                 public const string InWards = "INWRD";
                 public const string OutWards = "OTWRD";
             }

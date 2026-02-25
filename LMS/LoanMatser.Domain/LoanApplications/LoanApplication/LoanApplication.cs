@@ -28,7 +28,7 @@ namespace LoanMasterModule.Domain
         public decimal RequestedAmount { get; set; }
         public decimal RecommendedAmount { get; set; }
         public decimal ApprovedAmount { get; set; }
-        public decimal? DisbursedAmount { get; set; }
+        public decimal DisbursedAmount { get; set; }
         public decimal? PreferredMonthlyPremiumAmount { get; set; }
         public decimal? AmountInHand { get; set; }
         public decimal? AmountInBank { get; set; }

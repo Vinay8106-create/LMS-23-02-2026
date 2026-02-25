@@ -21,9 +21,11 @@ namespace Finance.Application
         protected readonly BaseRequestProfile _UserProfile;
         protected readonly IServiceProvider _serviceProvider;
         protected readonly IRefNoWrapper _refNoWrapper;
+        protected readonly ICreditMemoCommandService _creditMemoApplicationService;
 
-        public ReceiptValidator(IMapper mapper, IFinanceUow FinanceUow, IS2SLogic s2SLogic, BaseRequestProfile UserProfile, IServiceProvider serviceProvider,
-            IRefNoWrapper refNoWrapper)
+        public ReceiptValidator(IMapper mapper, IFinanceUow FinanceUow, IS2SLogic s2SLogic,
+            BaseRequestProfile UserProfile, IServiceProvider serviceProvider,
+            IRefNoWrapper refNoWrapper, ICreditMemoCommandService creditMemoApplicationService)
         {
             _mapper = mapper;
             _FinanceUow = FinanceUow;
@@ -31,11 +33,12 @@ namespace Finance.Application
             _serviceProvider = serviceProvider;
             _refNoWrapper = refNoWrapper;
             _serviceCall = s2SLogic;
+            _creditMemoApplicationService = creditMemoApplicationService;
         }
         protected IDepositBookService depositBookService => _serviceProvider.GetRequiredService<IDepositBookService>();
         protected IAssignedCashierService assignedCashierService => _serviceProvider.GetRequiredService<IAssignedCashierService>();
         protected ICashCounterService cashCounterService => _serviceProvider.GetRequiredService<ICashCounterService>();
-        protected ICreditMemoService creditMemoService => _serviceProvider.GetRequiredService<ICreditMemoService>();
+        //protected ICreditMemoService creditMemoService => _serviceProvider.GetRequiredService<ICreditMemoService>();
 
 
         protected async Task ValidateReceiptCreateStatus(DepositBookDto depositBook)
@@ -212,7 +215,7 @@ namespace Finance.Application
                 var creditMemo = await _FinanceUow.CreditMemoRepo.Query(x => x.CreditMemoRefNo == detail.TransactionNumber).FirstOrDefaultAsync();
                 if (creditMemo == null) continue;
 
-                var availableAmount = await creditMemoService.CalculateCustomerAvailableAmount(creditMemo);
+                var availableAmount = await _creditMemoApplicationService.CalculateCustomerAvailableAmount(creditMemo);
 
                 if (detail.ReceiptAmount > availableAmount)
                 {

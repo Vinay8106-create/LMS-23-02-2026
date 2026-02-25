@@ -125,5 +125,11 @@ namespace Finance.Application
 
             await FinalizeAllocationStatusAsync(SourceType, SourceId, remittance);
         }
+
+        public async Task UnAllocateAsync(CreditMemo creditMemo)
+        {
+            await UnAllocateSourceToRemittanceAsync(creditMemo.RemittanceId ?? 0, LmsCommonConstants.SourceType.CreditMemo,
+                creditMemo.Id);
+        }
     }
 }

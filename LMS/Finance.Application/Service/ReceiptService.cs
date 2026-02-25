@@ -29,9 +29,14 @@ namespace Finance.Application
         private readonly IAddressService _addressService;
         private readonly FinanceTemplateService _financeTemplateService;
         protected readonly IAllocationService _allocationJobService;
+        protected readonly ICreditMemoCommandService _creditMemoApplicationService;
 
-        public ReceiptService(IMapper mapper, IRefNoWrapper refNoWrapper, IFinanceUow FinanceUow, BaseRequestProfile UserProfile, IS2SLogic S2SLogic, IServiceProvider serviceProvider, IAccBaseCompanyService accBaseCompanyService, IReceiptHelper receiptHelper, ILoanApplicationUow LoanApplicationUow, IMasterUow masterUow, IAddressService addressService, FinanceTemplateService financeTemplateService, IAllocationService allocationJobService)
-         : base(mapper, FinanceUow, S2SLogic, UserProfile, serviceProvider, refNoWrapper)
+        public ReceiptService(IMapper mapper, IRefNoWrapper refNoWrapper, IFinanceUow FinanceUow,
+            BaseRequestProfile UserProfile, IS2SLogic S2SLogic, IServiceProvider serviceProvider,
+            IAccBaseCompanyService accBaseCompanyService, IReceiptHelper receiptHelper,
+            ILoanApplicationUow LoanApplicationUow, IMasterUow masterUow, IAddressService addressService,
+            FinanceTemplateService financeTemplateService, IAllocationService allocationJobService, ICreditMemoCommandService creditMemoApplicationService)
+         : base(mapper, FinanceUow, S2SLogic, UserProfile, serviceProvider, refNoWrapper, creditMemoApplicationService)
         {
             _S2SLogic = S2SLogic;
             _accBaseCompanyService = accBaseCompanyService;
@@ -41,9 +46,10 @@ namespace Finance.Application
             _addressService = addressService;
             _financeTemplateService = financeTemplateService;
             _allocationJobService = allocationJobService;
+            _creditMemoApplicationService = creditMemoApplicationService;
         }
         private ICustomerService customerService => _serviceProvider.GetRequiredService<ICustomerService>();
-        protected ICreditMemoService CreditMemoService => _serviceProvider.GetRequiredService<ICreditMemoService>();
+        //protected ICreditMemoService CreditMemoService => _serviceProvider.GetRequiredService<ICreditMemoService>();
 
         #region Receipt
         public virtual async Task<DDLData> GetSearchReceiptInitialDataAsync()

@@ -21,15 +21,19 @@ namespace Finance.Application
         protected readonly IAccBaseExchangeRateService _accBaseExchangeRateService;
         protected readonly IAccBaseCompanyService _accBaseCompanyService;
         private readonly ICustomerService _customerService;
-        //protected readonly ILedgerWrapper _ledgerWrapper;
-        public ReceiptHelper(IMapper mapper, IFinanceUow financeUow, BaseRequestProfile userProfile, IAccBaseCompanyService accBaseCompanyService, IS2SLogic s2SLogic, IServiceProvider serviceProvider, IRefNoWrapper refNoWrapper, IWorkFlowWrapper workflowWrapper, IAccBaseExchangeRateService accBaseExchangeRateService, ICustomerService customerService)
-            : base(mapper, financeUow, s2SLogic, userProfile, serviceProvider, refNoWrapper)
+        private readonly ICreditMemoCommandService _creditMemoApplicationService;
+        public ReceiptHelper(IMapper mapper, IFinanceUow financeUow, BaseRequestProfile userProfile,
+            IAccBaseCompanyService accBaseCompanyService, IS2SLogic s2SLogic, IServiceProvider serviceProvider,
+            IRefNoWrapper refNoWrapper, IWorkFlowWrapper workflowWrapper, IAccBaseExchangeRateService accBaseExchangeRateService,
+            ICustomerService customerService, ICreditMemoCommandService creditMemoApplicationService)
+            : base(mapper, financeUow, s2SLogic, userProfile, serviceProvider, refNoWrapper, creditMemoApplicationService)
         {
             _workflowWrapper = workflowWrapper;
             _accBaseExchangeRateService = accBaseExchangeRateService;
             //_ledgerWrapper = ledgerWrapper;
             _accBaseCompanyService = accBaseCompanyService;
             _customerService = customerService;
+            _creditMemoApplicationService = creditMemoApplicationService;
         }
 
         public async Task HandleReceiptModesAsync(Receipt receipt)

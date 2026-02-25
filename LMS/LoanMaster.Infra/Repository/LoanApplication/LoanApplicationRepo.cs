@@ -29,6 +29,7 @@ namespace LoanMasterModule.Infra
         }
         public async Task<LoanApplicationDto> GetLoanApplicationWithLoanMasterDetailsById(long loanApplicationId)
         {
+
             var result = await (
             from loan in _dbContext.LoanApplications.AsNoTracking()
 
@@ -53,13 +54,13 @@ namespace LoanMasterModule.Infra
                 // From LoanMaster
                 LoanTypeValue = master.LoanTypeValue,
                 // From LoanMasterDetail
-                MinInterest = detail.MinInterestRate,
-                MaxInterest = detail.MaxInterestRate,
-                FixedInterest = detail.FixedInterestRate,
+                //MinInterest = detail.MinInterestRate,
+                //MaxInterest = detail.MaxInterestRate,
+                //FixedInterest = detail.FixedInterestRate,
 
-                MinAmount = detail.MinLoanAmount,
-                MaxAmount = detail.MaxLoanAmount,
-                FixedAmount = detail.FixedLoanAmount
+                //MinAmount = detail.MinLoanAmount,
+                //MaxAmount = detail.MaxLoanAmount,
+                //FixedAmount = detail.FixedLoanAmount
             }).FirstOrDefaultAsync();
 
             return result;

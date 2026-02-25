@@ -20,10 +20,19 @@ namespace Finance.WebAPI.Controllers
     [ProducesResponseType(StatusCodes.Status408RequestTimeout, Type = typeof(AppMessage))]
     public class CreditMemoController : ControllerBase
     {
-        private readonly ICreditMemoService _CreditMemoService;
-        public CreditMemoController(ICreditMemoService CreditMemoService)
+        private readonly ICreditMemoCommandService _creditMemoApplicationService;
+        private readonly ICreditMemoWorkFlowService _creditMemoWorkFlowService;
+        private readonly ICreditMemoQueryService _creditMemoQueryService;
+        private readonly ICreditMemoReportingService _creditMemoReportingService;
+
+        public CreditMemoController(ICreditMemoCommandService creditMemoApplicationService,
+            ICreditMemoWorkFlowService creditMemoWorkFlowService, ICreditMemoQueryService creditMemoQueryService,
+            ICreditMemoReportingService creditMemoReportingService)
         {
-            _CreditMemoService = CreditMemoService;
+            _creditMemoApplicationService = creditMemoApplicationService;
+            _creditMemoWorkFlowService = creditMemoWorkFlowService;
+            _creditMemoQueryService = creditMemoQueryService;
+            _creditMemoReportingService = creditMemoReportingService;
         }
 
         [HttpPost("DownloadCreditMemoResultsAsExcel")]
@@ -31,7 +40,7 @@ namespace Finance.WebAPI.Controllers
         [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(ByteResponse))]
         public async Task<IActionResult> DownloadCreditMemoResultsAsExcel(CreditMemoSearchDto CreditMemoSearch)
         {
-            return this.GetFileResponse(await _CreditMemoService.DownloadCreditMemoResultsAsExcel(CreditMemoSearch));
+            return this.GetFileResponse(await _creditMemoReportingService.DownloadCreditMemoResultsAsExcel(CreditMemoSearch));
         }
 
         #region CreditMemo Search
@@ -40,15 +49,15 @@ namespace Finance.WebAPI.Controllers
         [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(DDLData))]
         public async Task<IActionResult> GetCreditMemoSearchInitialData()
         {
-            return this.Ok(await _CreditMemoService.GetCreditMemoSearchInitialData());
+            return this.Ok(await _creditMemoQueryService.GetCreditMemoSearchInitialData());
         }
 
         [HttpGet("CreateCreditMemoSearch")]
         [SwaggerOperation(Tags = new[] { "CreditMemo" }, Summary = "CreateCreditMemoSearch")]
         [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(CreditMemoSearchDto))]
-        public async Task<IActionResult> CreateCreditMemoSearch()
+        public IActionResult CreateCreditMemoSearch()
         {
-            return this.Ok(await _CreditMemoService.CreateCreditMemoSearch());
+            return this.Ok(new CreditMemoSearchDto());
         }
 
         [HttpPost("SearchCreditMemo")]
@@ -56,7 +65,7 @@ namespace Finance.WebAPI.Controllers
         [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(SearchResult<CreditMemoSearchResultsDto>))]
         public async Task<IActionResult> SearchCreditMemo(CreditMemoSearchDto CreditMemoSearch)
         {
-            return this.Ok(await _CreditMemoService.SearchCreditMemosAsync(CreditMemoSearch));
+            return this.Ok(await _creditMemoApplicationService.SearchCreditMemosAsync(CreditMemoSearch));
         }
         #endregion
 
@@ -67,7 +76,7 @@ namespace Finance.WebAPI.Controllers
         [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(CreditMemoHeaderInformationDto))]
         public async Task<IActionResult> CreateNewCreditMemo()
         {
-            return this.Ok(await _CreditMemoService.CreateNewCreditMemo());
+            return this.Ok(await _creditMemoApplicationService.CreateCreditMemo());
         }
 
         [HttpPost("SaveCreditMemo")]
@@ -75,7 +84,7 @@ namespace Finance.WebAPI.Controllers
         [ProducesResponseType(StatusCodes.Status201Created, Type = typeof(CreditMemoHeaderInformationDto))]
         public async Task<IActionResult> SaveCreditMemo(CreditMemoHeaderInformationDto CreditMemoHeaderInformationDto)
         {
-            return this.Ok(await _CreditMemoService.SaveCreditMemo(CreditMemoHeaderInformationDto));
+            return this.Ok(await _creditMemoApplicationService.SaveCreditMemo(CreditMemoHeaderInformationDto));
         }
 
         [HttpGet("GetCreditMemoById")]
@@ -83,7 +92,7 @@ namespace Finance.WebAPI.Controllers
         [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(CreditMemoHeaderInformationDto))]
         public async Task<IActionResult> GetCreditMemoById([FromQuery] long CreditMemoId)
         {
-            return this.Ok(await _CreditMemoService.GetCreditMemoById(CreditMemoId));
+            return this.Ok(await _creditMemoApplicationService.GetCreditMemoById(CreditMemoId));
         }
 
         [HttpDelete("CreditMemoById")]
@@ -91,7 +100,7 @@ namespace Finance.WebAPI.Controllers
         [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(SuccessResponse))]
         public async Task<IActionResult> DeleteCreditMemoById(long CreditMemoId)
         {
-            await _CreditMemoService.DeleteCreditMemoById(CreditMemoId);
+            await _creditMemoApplicationService.DeleteCreditMemoById(CreditMemoId);
             return Ok(new SuccessResponse()
             {
                 Msg = new AppMessage
@@ -111,7 +120,7 @@ namespace Finance.WebAPI.Controllers
         [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(CreditMemoHeaderInformationDto))]
         public async Task<IActionResult> GetCustomerInformationForCreditMemoByCustomerRefNo([FromQuery] string CustomerRefNo)
         {
-            return this.Ok(await _CreditMemoService.GetCustomerInformationForCreditMemoByCustomerRefNo(CustomerRefNo));
+            return this.Ok(await _creditMemoQueryService.GetCustomerInformationForCreditMemoByCustomerRefNo(CustomerRefNo));
         }
 
         [HttpGet("GetAllRemittanceByCustomerRefNo")]
@@ -119,7 +128,7 @@ namespace Finance.WebAPI.Controllers
         [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(List<RemittanceCreditMemo>))]
         public async Task<IActionResult> GetAllRemittanceByCustomerRefNo([FromQuery] string CustomerRefNo, long CustomerId)
         {
-            return this.Ok(await _CreditMemoService.GetAllRemittanceByCustomerRefNo(CustomerRefNo, CustomerId));
+            return this.Ok(await _creditMemoQueryService.GetAllRemittanceByCustomerRefNo(CustomerRefNo, CustomerId));
         }
 
         [HttpPost("SelfAssignCreditMemo")]
@@ -127,7 +136,7 @@ namespace Finance.WebAPI.Controllers
         [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(AssignedOfficerDetails))]
         public async Task<IActionResult> SelfAssignCreditMemo(AssignedOfficerDetails AssignedOfficerDetails)
         {
-            return this.Ok(await _CreditMemoService.SelfAssignCreditMemo(AssignedOfficerDetails));
+            return this.Ok(await _creditMemoWorkFlowService.SelfAssignCreditMemo(AssignedOfficerDetails));
         }
 
         [HttpPost("ReAssignCreditMemo")]
@@ -135,7 +144,7 @@ namespace Finance.WebAPI.Controllers
         [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(AssignedOfficerDetails))]
         public async Task<IActionResult> ReAssignCreditMemo(AssignedOfficerDetails AssignedOfficerDetails)
         {
-            return this.Ok(await _CreditMemoService.ReAssignCreditMemo(AssignedOfficerDetails));
+            return this.Ok(await _creditMemoWorkFlowService.ReAssignCreditMemo(AssignedOfficerDetails));
         }
 
         [HttpGet("GetCreditMemoAssignedOfficerBranchInitialData")]
@@ -144,7 +153,7 @@ namespace Finance.WebAPI.Controllers
         [ProducesResponseType(StatusCodes.Status400BadRequest, Type = typeof(AppMessage))]
         public async Task<IActionResult> GetCreditMemoAssignedOfficerBranchInitialData()
         {
-            return this.Ok(await _CreditMemoService.GetCreditMemoAssignedOfficerBranchInitialData());
+            return this.Ok(await _creditMemoQueryService.GetCreditMemoAssignedOfficerBranchInitialData());
         }
 
         [HttpGet("GetCreditMemoAssignedOfficerInitialData")]
@@ -152,7 +161,7 @@ namespace Finance.WebAPI.Controllers
         [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(DDL))]
         public async Task<IActionResult> GetCreditMemoAssignedOfficerInitialData([FromQuery] string Branch, string Status)
         {
-            return this.Ok(await _CreditMemoService.GetCreditMemoAssignedOfficerInitialData(Branch, Status));
+            return this.Ok(await _creditMemoQueryService.GetCreditMemoAssignedOfficerInitialData(Branch, Status));
         }
 
         [HttpGet("GetCreditMemoStatusDDL")]
@@ -160,7 +169,7 @@ namespace Finance.WebAPI.Controllers
         [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(DDL))]
         public async Task<IActionResult> GetCreditMemoStatusDDL([FromQuery] long CreditMemoId)
         {
-            return this.Ok(await _CreditMemoService.GetCreditMemoStatusDDL(CreditMemoId));
+            return this.Ok(await _creditMemoQueryService.GetCreditMemoStatusDDL(CreditMemoId));
         }
         #endregion
 
@@ -170,7 +179,7 @@ namespace Finance.WebAPI.Controllers
         [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(AssignedOfficerSection))]
         public async Task<IActionResult> GetAllCreditMemoAssignedOfficerHistoryById([FromQuery] long CreditMemoId)
         {
-            return this.Ok(await _CreditMemoService.GetAllCreditMemoAssignedOfficerHistoryById(CreditMemoId));
+            return this.Ok(await _creditMemoWorkFlowService.GetAllCreditMemoAssignedOfficerHistoryById(CreditMemoId));
         }
 
 
@@ -180,7 +189,7 @@ namespace Finance.WebAPI.Controllers
         [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(AssignedOfficerDetails))]
         public async Task<IActionResult> CreateCreditMemoAssignedOfficer([FromQuery] long CreditMemoId)
         {
-            return this.Ok(await _CreditMemoService.CreateCreditMemoAssignedOfficer(CreditMemoId));
+            return this.Ok(await _creditMemoQueryService.CreateCreditMemoAssignedOfficer(CreditMemoId));
         }
 
         #endregion
@@ -191,7 +200,7 @@ namespace Finance.WebAPI.Controllers
         [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(NoteDetails))]
         public async Task<IActionResult> CreateCreditMemoNotes([FromQuery] long creditMemoId)
         {
-            return this.Ok(await _CreditMemoService.CreateCreditMemoNotes(creditMemoId));
+            return this.Ok(await _creditMemoQueryService.CreateCreditMemoNotes(creditMemoId));
         }
 
         [HttpPost("CreditMemoNotes")]
@@ -199,7 +208,7 @@ namespace Finance.WebAPI.Controllers
         [ProducesResponseType(StatusCodes.Status201Created, Type = typeof(NoteDetails))]
         public async Task<IActionResult> SaveCreditMemoNotes(NoteDetails noteDetails)
         {
-            var result = await _CreditMemoService.SaveCreditMemoNotes(noteDetails);
+            var result = await _creditMemoApplicationService.SaveCreditMemoNotes(noteDetails);
             return StatusCode(StatusCodes.Status201Created, result);
         }
 
@@ -208,7 +217,7 @@ namespace Finance.WebAPI.Controllers
         [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(NotesSection))]
         public async Task<IActionResult> GetAllCreditMemoNotesById([FromQuery] long CreditMemoId)
         {
-            return this.Ok(await _CreditMemoService.GetAllCreditMemoNotesById(CreditMemoId));
+            return this.Ok(await _creditMemoQueryService.GetAllCreditMemoNotesById(CreditMemoId));
         }
 
 
@@ -220,7 +229,7 @@ namespace Finance.WebAPI.Controllers
         [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(StatusHistorySection))]
         public async Task<IActionResult> GetAllCreditMemoStatusHistoryById([FromQuery] long CreditMemoId)
         {
-            return this.Ok(await _CreditMemoService.GetAllCreditMemoStatusHistoryById(CreditMemoId));
+            return this.Ok(await _creditMemoQueryService.GetAllCreditMemoStatusHistoryById(CreditMemoId));
         }
         #endregion
 
@@ -230,7 +239,7 @@ namespace Finance.WebAPI.Controllers
         [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(EmailHistorySection))]
         public async Task<IActionResult> GetAllCreditMemoEmailHistoryById([FromQuery] long CreditMemoId)
         {
-            return this.Ok(await _CreditMemoService.GetAllCreditMemoEmailHistoryById(CreditMemoId));
+            return this.Ok(await _creditMemoQueryService.GetAllCreditMemoEmailHistoryById(CreditMemoId));
         }
         #endregion
 
@@ -240,7 +249,7 @@ namespace Finance.WebAPI.Controllers
         [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(CreditMemoRefundRequestsDto))]
         public async Task<IActionResult> GetAllRefundRequestByCreditMemoId([FromQuery] long CreditMemoId)
         {
-            return this.Ok(await _CreditMemoService.GetAllRefundRequestByCreditMemoId(CreditMemoId));
+            return this.Ok(await _creditMemoQueryService.GetAllRefundRequestByCreditMemoId(CreditMemoId));
         }
         #endregion
 
@@ -250,7 +259,7 @@ namespace Finance.WebAPI.Controllers
         [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(CreditMemoReceiptsDto))]
         public async Task<IActionResult> GetAllReciptByCreditMemoId([FromQuery] long CreditMemoId)
         {
-            return this.Ok(await _CreditMemoService.GetAllReciptByCreditMemoId(CreditMemoId));
+            return this.Ok(await _creditMemoQueryService.GetAllReciptByCreditMemoId(CreditMemoId));
         }
         #endregion
     }

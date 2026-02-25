@@ -26,7 +26,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Service\RefundRequest\" />
+    <Folder Include="Service\AllocationService\" />
   </ItemGroup>
 
 </Project>

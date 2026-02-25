@@ -9,6 +9,14 @@
       {
         "Path": "LoanMaster.WebAPI\\LoanMaster.WebAPI.csproj",
         "Action": "Start"
+      },
+      {
+        "Path": "Master.WebAPI\\Master.WebAPI.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "Finance.WebAPI\\Finance.WebAPI.csproj",
+        "Action": "Start"
       }
     ]
   }
